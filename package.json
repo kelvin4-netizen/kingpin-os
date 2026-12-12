@@ -1,0 +1,11 @@
+{ "name": "kingpin-os", "private": true, "workspaces": ["server", "apps/*"],
+  "scripts": {
+    "db:up": "docker compose up -d",
+    "db:migrate": "npm run migrate -w server",
+    "db:deploy": "npm run migrate:deploy -w server",
+    "dev": "npm run dev -w server & npm run dev -w apps/web",
+    "build:production": "npm run build -w server && npm run build -w apps/web && npm run build -w apps/local-agent",
+    "start:production": "node --env-file=.env scripts/start-production.mjs",
+    "backup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/backup.ps1",
+    "restore": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/restore.ps1"
+  } }

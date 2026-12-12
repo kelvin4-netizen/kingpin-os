@@ -1,0 +1,11 @@
+node_modules
+.npm-cache/
+dist
+.env
+*.log
+
+# Local production builds and private backups
+server/dist/
+apps/local-agent/dist/
+backups/
+.env.production
